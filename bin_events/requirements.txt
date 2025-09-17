@@ -1,0 +1,40 @@
+# Bin Events 入桶检测系统依赖
+
+# 核心深度学习框架
+ultralytics>=8.3.0
+torch>=1.8.0
+torchvision>=0.9.0
+
+# 计算机视觉
+opencv-python>=4.5.0
+Pillow>=8.0.0
+
+# 跟踪算法
+bytetrack>=0.3.0
+# supervision>=0.16.0  # 替代跟踪选项
+
+# 几何计算
+shapely>=2.0.0
+numpy>=1.20.0
+
+# 数据处理和验证
+pandas>=1.3.0
+pydantic>=2.0.0
+PyYAML>=5.4.0
+
+# 可视化
+matplotlib>=3.3.0
+seaborn>=0.11.0
+
+# 工具库
+tqdm>=4.60.0
+click>=8.0.0  # CLI框架
+loguru>=0.6.0  # 日志
+
+# 可选：API框架
+fastapi>=0.100.0
+uvicorn>=0.20.0
+
+# 可选：加速库
+# tensorrt  # NVIDIA GPU加速
+# onnx>=1.9.0  # 模型转换
