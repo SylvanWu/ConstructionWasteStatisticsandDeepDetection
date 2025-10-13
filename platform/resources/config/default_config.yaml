@@ -1,0 +1,74 @@
+# MIxTogether Default Configuration File
+
+# Model Configuration
+models:
+  yolo_model_path: "checkpoints/last.pt"
+  volume_model_path: "checkpoints/best_strong_training.pth"
+  device: "auto"  # auto, cuda, cpu
+
+# Detection Configuration
+detection:
+  confidence_threshold: 0.5
+  bin_class_id: 0
+
+# Tracking Configuration
+tracking:
+  max_distance: 50
+  disappear_frames: 5
+  iou_threshold: 0.3
+  use_iou_matching: true
+
+# Counting Configuration
+counting:
+  overlap_threshold: 0.1
+  use_center_point: true
+
+# Volume Estimation Configuration
+volume:
+  input_size: 448
+  max_volume: 100.0
+  estimate_every_frame: true
+  baseline_frame: "baseline/frame_000009.png"
+
+# Visualization Configuration
+visualization:
+  show_detection_boxes: true
+  show_roi: true
+  show_trajectories: true
+  show_volume_info: true
+  mask_alpha: 0.3
+  roi_alpha: 0.2
+
+# Camera Configuration
+camera:
+  camera_index: 0
+  width: 1280
+  height: 720
+  fps: 30
+
+# Output Configuration
+output:
+  save_visualized_frames: true
+  save_video: true
+  video_fps: 10
+
+# Class Configuration
+classes:
+  names:
+    - "bin"
+    - "plastic bag"
+    - "brick"
+    - "wood"
+    - "pipe"
+    - "bottle"
+    - "cardboard"
+  
+  colors:
+    - [0, 255, 0]      # bin - green
+    - [255, 0, 0]      # plastic bag - red
+    - [139, 69, 19]    # brick - brown
+    - [0, 100, 0]      # wood - dark green
+    - [255, 255, 0]    # pipe - yellow
+    - [0, 0, 255]      # bottle - blue
+    - [255, 165, 0]    # cardboard - orange
+

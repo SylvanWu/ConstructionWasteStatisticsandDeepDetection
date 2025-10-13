@@ -1,0 +1,72 @@
+# Mix System Configuration File
+
+# Model Configuration
+models:
+  yolo_model_path: "checkpoints/last.pt"
+  volume_model_path: "checkpoints/best_strong_training.pth"
+  device: "auto"  # auto, cuda, cpu
+
+# Input Configuration
+input:
+  image_dir: "datasets/604sequence"
+  image_format: "png"
+
+# Output Configuration
+output:
+  output_dir: "results"
+  save_visualized_frames: true
+  save_video: true
+  video_fps: 10
+
+# Detection Configuration
+detection:
+  confidence_threshold: 0.5
+  bin_class_id: 0  # bin class ID
+
+# Tracking Configuration
+tracking:
+  max_distance: 20  # Maximum distance threshold (pixels) - stricter
+  disappear_frames: 15  # Object disappearance frame threshold - more lenient
+  iou_threshold: 0.6  # IoU matching threshold - stricter
+  use_iou_matching: true
+
+# Counting Configuration
+counting:
+  overlap_threshold: 0.1  # ROI overlap threshold (10%)
+  use_center_point: true  # Use center point verification
+
+# Volume Estimation Configuration
+volume:
+  input_size: 448  # Input image size (enhanced version 448, temporary)
+  max_volume: 100.0  # Maximum capacity (L)
+  estimate_every_frame: true  # Estimate volume every frame
+  baseline_frame: "baseline/frame_000009"  # Empty bin baseline frame
+
+# Visualization Configuration
+visualization:
+  show_detection_boxes: true
+  show_roi: true
+  show_trajectories: true
+  show_volume_info: true
+  mask_alpha: 0.3
+  roi_alpha: 0.2
+
+# Class Configuration
+classes:
+  names:
+    - "bin"         # 0
+    - "plastic bag" # 1
+    - "brick"       # 2
+    - "wood"        # 3
+    - "pipe"        # 4
+    - "bottle"      # 5
+    - "cardboard"   # 6
+  
+  colors:
+    - [0, 255, 0]      # bin - green
+    - [255, 0, 0]      # plastic bag - red
+    - [139, 69, 19]    # brick - brown
+    - [0, 100, 0]      # wood - dark green
+    - [255, 255, 0]    # pipe - yellow
+    - [0, 0, 255]      # bottle - blue
+    - [255, 165, 0]    # cardboard - orange
